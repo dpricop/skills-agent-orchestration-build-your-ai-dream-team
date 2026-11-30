@@ -1,0 +1,474 @@
+/* ================================================================
+   PROJECT PULSE DASHBOARD - STYLES
+   ================================================================
+   A polished, professional dashboard design with:
+   - Responsive grid layout
+   - Card-based project display
+   - Status & priority indicators with semantic colors
+   - Accessibility best practices
+   - Modern typography and spacing
+   ================================================================ */
+
+/* ================================================================
+   RESET & BASE STYLES
+   ================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #2c3e50;
+  background-color: #f8f9fa;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================================
+   MAIN DASHBOARD CONTAINER
+   ================================================================
+   The primary layout container for the Project Pulse dashboard.
+   Uses CSS Grid with auto-fit for responsive card layout.
+   Mobile-first approach with graceful scaling on larger screens.
+   ================================================================ */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 40px 24px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Mobile-first adjustments */
+@media (max-width: 480px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+}
+
+/* Tablet and up - enhance spacing */
+@media (min-width: 768px) {
+  .dashboard {
+    padding: 48px 32px;
+    gap: 28px;
+  }
+}
+
+/* Large desktop - optimize for larger screens */
+@media (min-width: 1200px) {
+  .dashboard {
+    padding: 56px 40px;
+  }
+}
+
+/* ================================================================
+   PROJECT CARD
+   ================================================================
+   Individual project display card with:
+   - Elevated shadow for depth and hierarchy
+   - Smooth hover interactions
+   - Rounded corners for modern aesthetic
+   - Proper whitespace and typography hierarchy
+   ================================================================ */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #e8ecf1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Hover state: elevated shadow + subtle lift */
+.project-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: #d0dce8;
+}
+
+/* Focus state for keyboard navigation accessibility */
+.project-card:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Mobile adjustments for card padding */
+@media (max-width: 480px) {
+  .project-card {
+    padding: 20px;
+  }
+}
+
+/* ================================================================
+   PROJECT NAME / TITLE
+   ================================================================
+   The primary heading for each project card.
+   Uses h2-level styling with professional weight and color.
+   ================================================================ */
+
+.project-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Mobile text sizing */
+@media (max-width: 480px) {
+  .project-name {
+    font-size: 1.1rem;
+  }
+}
+
+/* ================================================================
+   PROJECT OWNER
+   ================================================================
+   Secondary project information: team or person responsible.
+   Uses muted color for visual hierarchy.
+   ================================================================ */
+
+.project-owner {
+  font-size: 0.875rem;
+  color: #718096;
+  margin-bottom: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Optional icon styling for owner */
+.project-owner::before {
+  content: '👤';
+  margin-right: 4px;
+}
+
+/* ================================================================
+   PROJECT STATUS
+   ================================================================
+   Status indicator with semantic color coding and text labels.
+   Colors chosen for accessibility and intuitive meaning:
+   - GREEN (#10b981) = Active / Healthy
+   - YELLOW (#f59e0b) = Paused / Caution
+   - RED (#ef4444) = At-Risk / Alert
+   - BLUE (#3b82f6) = Completed / Informational
+   
+   Status is always accompanied by label text for accessibility.
+   ================================================================ */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: fit-content;
+  margin-bottom: 20px;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}
+
+/* Status: ACTIVE (green) */
+.project-status.status-active {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.project-status.status-active::before {
+  content: '●';
+  color: #10b981;
+  font-size: 1rem;
+}
+
+/* Status: PAUSED (yellow/amber) */
+.project-status.status-paused {
+  background-color: #fef3c7;
+  color: #78350f;
+  border: 1px solid #fcd34d;
+}
+
+.project-status.status-paused::before {
+  content: '⏸';
+  color: #f59e0b;
+  font-size: 0.9rem;
+}
+
+/* Status: AT-RISK (red) */
+.project-status.status-at-risk {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fca5a5;
+}
+
+.project-status.status-at-risk::before {
+  content: '⚠';
+  color: #ef4444;
+  font-size: 0.9rem;
+}
+
+/* Status: COMPLETED (blue) */
+.project-status.status-completed {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  border: 1px solid #93c5fd;
+}
+
+.project-status.status-completed::before {
+  content: '✓';
+  color: #3b82f6;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* ================================================================
+   PROJECT PRIORITY
+   ================================================================
+   Priority badge with semantic color coding:
+   - RED (#ef4444) = High Priority / Urgent
+   - ORANGE (#f97316) = Medium Priority / Important
+   - GREEN (#10b981) = Low Priority / Standard
+   
+   Always includes text label for accessibility.
+   ================================================================ */
+
+.project-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+/* Priority: HIGH (red) */
+.project-priority.priority-high {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.project-priority.priority-high::before {
+  content: '!';
+  font-weight: bold;
+  margin-right: 2px;
+}
+
+/* Priority: MEDIUM (orange) */
+.project-priority.priority-medium {
+  background-color: #fed7aa;
+  color: #92400e;
+  border: 1px solid #fdba74;
+}
+
+.project-priority.priority-medium::before {
+  content: '•';
+  font-size: 1.2rem;
+  margin-right: 2px;
+}
+
+/* Priority: LOW (green) */
+.project-priority.priority-low {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.project-priority.priority-low::before {
+  content: '→';
+  margin-right: 2px;
+}
+
+/* ================================================================
+   RECENT ACTIVITY
+   ================================================================
+   Activity timestamp and description with muted styling.
+   Positioned at bottom of card to show latest updates.
+   ================================================================ */
+
+.recent-activity {
+  font-size: 0.8125rem;
+  color: #a0aec0;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #e8ecf1;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Add optional activity icon */
+.recent-activity::before {
+  content: '🕐 ';
+  margin-right: 4px;
+}
+
+/* ================================================================
+   RESPONSIVE ADJUSTMENTS
+   ================================================================ */
+
+/* Ensure card content is properly spaced on all devices */
+@media (max-width: 640px) {
+  .project-name {
+    font-size: 1.125rem;
+    margin-bottom: 10px;
+  }
+
+  .project-owner {
+    font-size: 0.8125rem;
+    margin-bottom: 12px;
+  }
+
+  .project-status,
+  .project-priority {
+    margin-bottom: 12px;
+  }
+
+  .recent-activity {
+    font-size: 0.75rem;
+    padding-top: 16px;
+  }
+}
+
+/* ================================================================
+   UTILITY CLASSES
+   ================================================================ */
+
+/* Flex container for grouping status and priority */
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Horizontal layout for status and priority on larger screens */
+@media (min-width: 768px) {
+  .project-meta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* ================================================================
+   PRINT STYLES
+   ================================================================ */
+
+@media print {
+  .dashboard {
+    display: block;
+    padding: 0;
+    background: white;
+  }
+
+  .project-card {
+    page-break-inside: avoid;
+    margin-bottom: 24px;
+  }
+
+  .project-card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+/* ================================================================
+   DARK MODE SUPPORT (FUTURE ENHANCEMENT)
+   ================================================================
+   Placeholder for dark mode styles when implementing theme toggle.
+   This can be activated with @media (prefers-color-scheme: dark)
+   or via a data-theme attribute strategy.
+   ================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  /* Uncomment and implement when dark mode is added */
+  /* 
+  body {
+    background-color: #1a202c;
+    color: #e2e8f0;
+  }
+
+  .dashboard {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  }
+
+  .project-card {
+    background-color: #2d3748;
+    border-color: #4a5568;
+  }
+  */
+}
+
+/* ================================================================
+   ACCESSIBILITY HELPERS
+   ================================================================ */
+
+/* Screen reader only - hide but keep in DOM for accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ================================================================
+   ANIMATION KEYFRAMES
+   ================================================================ */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: Use this animation class on initial card load */
+.project-card.animate-in {
+  animation: slideInUp 0.4s ease-out;
+}

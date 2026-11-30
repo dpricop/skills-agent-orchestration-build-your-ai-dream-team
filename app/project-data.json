@@ -1,0 +1,39 @@
+{
+  "projects": [
+    {
+      "name": "Project Pulse Dashboard",
+      "owner": "Mona",
+      "status": "active",
+      "recentActivity": "Updated UI mockups - 2 days ago",
+      "priority": "high"
+    },
+    {
+      "name": "API Documentation",
+      "owner": "Team Backend",
+      "status": "active",
+      "recentActivity": "Completed endpoint docs - 1 week ago",
+      "priority": "medium"
+    },
+    {
+      "name": "Mobile App Redesign",
+      "owner": "Design Team",
+      "status": "paused",
+      "recentActivity": "Waiting for feedback - 3 days ago",
+      "priority": "medium"
+    },
+    {
+      "name": "Infrastructure Upgrade",
+      "owner": "DevOps",
+      "status": "at-risk",
+      "recentActivity": "Encountered performance issues - today",
+      "priority": "high"
+    },
+    {
+      "name": "Testing Framework",
+      "owner": "QA Team",
+      "status": "completed",
+      "recentActivity": "Deployment complete - 1 week ago",
+      "priority": "low"
+    }
+  ]
+}

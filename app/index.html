@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard" id="dashboard">
+    <!-- Project cards will be rendered here dynamically -->
+  </div>
+
+  <script>
+    // Fetch and render project data
+    async function loadProjects() {
+      try {
+        const response = await fetch('project-data.json');
+        if (!response.ok) {
+          throw new Error(`Failed to fetch project data: ${response.statusText}`);
+        }
+        const data = await response.json();
+        renderProjects(data.projects);
+      } catch (error) {
+        console.error('Error loading projects:', error);
+        const dashboard = document.getElementById('dashboard');
+        dashboard.innerHTML = '<p>Error loading project data. Please refresh the page.</p>';
+      }
+    }
+
+    // Render projects as cards
+    function renderProjects(projects) {
+      const dashboard = document.getElementById('dashboard');
+      dashboard.innerHTML = '';
+
+      if (!projects || projects.length === 0) {
+        dashboard.innerHTML = '<p>No projects available.</p>';
+        return;
+      }
+
+      projects.forEach(project => {
+        const card = createProjectCard(project);
+        dashboard.appendChild(card);
+      });
+    }
+
+    // Create a single project card element
+    function createProjectCard(project) {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.setAttribute('data-status', project.status || '');
+      card.setAttribute('data-priority', project.priority || '');
+
+      const statusClass = `status-${project.status || 'unknown'}`;
+      const priorityClass = `priority-${project.priority || 'unknown'}`;
+
+      card.innerHTML = `
+        <div class="project-card-header">
+          <h2 class="project-name">${escapeHtml(project.name || 'Unnamed Project')}</h2>
+        </div>
+        <div class="project-card-content">
+          <div class="project-field">
+            <span class="field-label">Owner:</span>
+            <span class="field-value">${escapeHtml(project.owner || 'Unassigned')}</span>
+          </div>
+          <div class="project-field">
+            <span class="field-label">Status:</span>
+            <span class="field-value status ${statusClass}">${escapeHtml(project.status || 'unknown')}</span>
+          </div>
+          <div class="project-field">
+            <span class="field-label">Priority:</span>
+            <span class="field-value priority ${priorityClass}">${escapeHtml(project.priority || 'unknown')}</span>
+          </div>
+          <div class="project-field full-width">
+            <span class="field-label">Recent Activity:</span>
+            <span class="field-value">${escapeHtml(project.recentActivity || 'No recent activity')}</span>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    // Escape HTML to prevent XSS attacks
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Load projects when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadProjects);
+    } else {
+      loadProjects();
+    }
+  </script>
+</body>
+</html>
