@@ -55,27 +55,15 @@
       const priorityClass = `priority-${project.priority || 'unknown'}`;
 
       card.innerHTML = `
-        <div class="project-card-header">
-          <h2 class="project-name">${escapeHtml(project.name || 'Unnamed Project')}</h2>
-        </div>
-        <div class="project-card-content">
-          <div class="project-field">
-            <span class="field-label">Owner:</span>
-            <span class="field-value">${escapeHtml(project.owner || 'Unassigned')}</span>
-          </div>
-          <div class="project-field">
-            <span class="field-label">Status:</span>
-            <span class="field-value status ${statusClass}">${escapeHtml(project.status || 'unknown')}</span>
-          </div>
-          <div class="project-field">
-            <span class="field-label">Priority:</span>
-            <span class="field-value priority ${priorityClass}">${escapeHtml(project.priority || 'unknown')}</span>
-          </div>
-          <div class="project-field full-width">
-            <span class="field-label">Recent Activity:</span>
-            <span class="field-value">${escapeHtml(project.recentActivity || 'No recent activity')}</span>
+        <h2 class="project-name">${escapeHtml(project.name || 'Unnamed Project')}</h2>
+        <p class="project-owner"><span class="sr-only">Owner: </span>${escapeHtml(project.owner || 'Unassigned')}</p>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <span class="project-status ${statusClass}"><span class="sr-only">Status: </span>${escapeHtml(project.status || 'unknown')}</span>
+            <span class="project-priority ${priorityClass}"><span class="sr-only">Priority: </span>${escapeHtml(project.priority || 'unknown')}</span>
           </div>
         </div>
+        <p class="recent-activity"><span class="sr-only">Recent activity: </span>${escapeHtml(project.recentActivity || 'No recent activity')}</p>
       `;
 
       return card;
